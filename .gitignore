@@ -1,0 +1,4 @@
+node_modules/
+# Advent of Code asks that puzzle inputs are not shared publicly.
+inputs/*
+!inputs/.gitkeep
