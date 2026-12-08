@@ -35,7 +35,9 @@ const kinds = onlyTest ? ["test"] : onlyReal ? ["real"] : ["test", "real"];
 const dd = String(day).padStart(2, "0");
 const solutionFile = join(root, "solutions", `day${dd}.ts`);
 if (!existsSync(solutionFile)) {
-  console.error(`No solution file ${solutionFile}. Create it with: npm run new -- ${day}`);
+  console.error(
+    `No solution file ${solutionFile}. Create it with: npm run new -- ${day}`,
+  );
   process.exit(1);
 }
 const solution: Solution = await import(pathToFileURL(solutionFile).href);
@@ -48,7 +50,9 @@ function inputPath(kind: string, part: number): string | undefined {
       : part === 2
         ? [`day${dd}.test2.txt`, `day${dd}.test.txt`]
         : [`day${dd}.test.txt`];
-  return candidates.map((c) => join(root, "inputs", c)).find((p) => existsSync(p));
+  return candidates
+    .map((c) => join(root, "inputs", c))
+    .find((p) => existsSync(p));
 }
 
 for (const part of parts) {
@@ -65,7 +69,9 @@ for (const part of parts) {
       continue;
     }
     // Strip only the trailing newline, so leading whitespace in grids is kept.
-    const input = readFileSync(file, "utf8").replace(/\r\n/g, "\n").replace(/\n+$/, "");
+    const input = readFileSync(file, "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(/\n+$/, "");
     const start = performance.now();
     const result = await fn(input);
     const ms = (performance.now() - start).toFixed(2);
