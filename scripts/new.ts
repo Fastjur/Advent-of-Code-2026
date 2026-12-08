@@ -24,7 +24,8 @@ export function part2(input: string) {
 
 const files: [string, string][] = [
   [join(root, "solutions", `day${dd}.ts`), template],
-  [join(root, "inputs", `day${dd}.test.txt`), ""],
+  [join(root, "inputs", `day${dd}.test1.txt`), ""],
+  [join(root, "inputs", `day${dd}.test2.txt`), ""],
   [join(root, "inputs", `day${dd}.txt`), ""],
 ];
 for (const [path, content] of files) {

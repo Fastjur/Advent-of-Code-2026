@@ -42,17 +42,16 @@ if (!existsSync(solutionFile)) {
 }
 const solution: Solution = await import(pathToFileURL(solutionFile).href);
 
-// Part 2 sometimes has its own example: day01.test2.txt overrides day01.test.txt for part 2.
+// Each part can have its own example: dayXX.test1.txt for part 1, dayXX.test2.txt
+// for part 2. If that file is missing, dayXX.test.txt is used for both parts.
 function inputPath(kind: string, part: number): string | undefined {
   const candidates =
     kind === "real"
       ? [`day${dd}.txt`]
-      : part === 2
-        ? [`day${dd}.test2.txt`, `day${dd}.test.txt`]
-        : [`day${dd}.test.txt`];
+      : [`day${dd}.test${part}.txt`, `day${dd}.test.txt`];
   return candidates
     .map((c) => join(root, "inputs", c))
-    .find((p) => existsSync(p));
+    .find((p) => existsSync(p) && readFileSync(p, "utf8").trim() !== "");
 }
 
 for (const part of parts) {
@@ -65,7 +64,7 @@ for (const part of parts) {
     }
     const file = inputPath(kind, part);
     if (!file) {
-      console.log(`${label}: no input file in inputs/`);
+      console.log(`${label}: no input file in inputs/ (or it is empty)`);
       continue;
     }
     // Strip only the trailing newline, so leading whitespace in grids is kept.

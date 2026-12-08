@@ -6,8 +6,9 @@ Runs on plain Node (v23.6+ runs `.ts` files directly, no build step). Works with
 
 ```
 solutions/day01.ts        export function part1(input: string) / part2(input: string)
-inputs/day01.test.txt     example input from the puzzle text
-inputs/day01.test2.txt    optional: separate example for part 2 (falls back to day01.test.txt)
+inputs/day01.test1.txt    example input for part 1
+inputs/day01.test2.txt    example input for part 2
+inputs/day01.test.txt     optional: shared example, used when test1/test2 is missing or empty
 inputs/day01.txt          your real puzzle input
 ```
 
@@ -17,7 +18,7 @@ inputs/day01.txt          your real puzzle input
 
 ```sh
 npm install                       # once, for editor types and `npm run typecheck`
-npm run new -- 1                  # create solutions/day01.ts + empty input files
+npm run new -- 1                  # create solutions/day01.ts + empty test1, test2 and real input files
 npm run day -- 1                  # both parts, test and real input
 npm run day -- 1 2                # part 2 only
 npm run day -- 1 --test           # test input only (-t)
